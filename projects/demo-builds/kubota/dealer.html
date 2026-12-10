@@ -16,161 +16,187 @@
     --muted:#8B94A0;
     --green:#3FBF6A;
     --amber:#F6A04A;
+    --topbar-h:60px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:#0d0f12;font-family:"Helvetica Neue",Arial,sans-serif;color:#fff;padding:26px}
-  .wrap{max-width:1180px;margin:0 auto}
-  .frame{border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-  .chrome{display:flex;align-items:center;gap:8px;background:#e9eaec;padding:9px 14px}
-  .dot{width:11px;height:11px;border-radius:50%}
-  .url{flex:1;background:#fff;border-radius:6px;padding:5px 12px;font-size:12px;color:#6b7280;margin-left:10px}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;background:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;color:var(--txt);overflow-x:hidden}
+  img{max-width:100%}
 
   /* logo — official raster, aspect ratio preserved; its own orange box reads on the dark bar */
   .logo{height:34px;width:auto;display:block}
 
-  .shell{background:var(--ink);color:var(--txt)}
-  .top{display:flex;align-items:center;gap:20px;padding:12px 24px;background:#0f1216;border-bottom:1px solid var(--line)}
-  .top .portal{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
+  /* top bar — full width, sticky */
+  .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;height:var(--topbar-h);padding:0 clamp(16px,3vw,28px);background:#0f1216;border-bottom:1px solid var(--line)}
+  .menu-btn{display:none;background:none;border:0;color:var(--txt);font-size:22px;line-height:1;cursor:pointer;padding:4px}
+  .top .portal{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--muted);border-left:1px solid var(--line);padding-left:16px;white-space:nowrap}
   .tlinks{display:flex;gap:22px;font-size:13px;font-weight:700;color:var(--muted);margin-left:8px}
-  .tlinks span{cursor:pointer;padding-bottom:4px;border-bottom:2px solid transparent}
+  .tlinks span{cursor:pointer;padding-bottom:4px;border-bottom:2px solid transparent;white-space:nowrap}
   .tlinks span.on{color:#fff;border-bottom-color:var(--orange)}
   .tright{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px;color:#c3cad3}
-  .tright .badge{border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-weight:700}
+  .tright .badge{border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-weight:700;white-space:nowrap}
   .tright .bell{cursor:pointer}
-  .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-deep));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+  .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-deep));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
 
-  .body{display:grid;grid-template-columns:210px 1fr;min-height:430px}
-  .side{background:#171C22;padding:16px 12px;border-right:1px solid var(--line)}
-  .side .grp{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#5c6672;font-weight:800;margin:14px 10px 6px}
-  .s-item{display:flex;align-items:center;gap:10px;font-size:13px;color:#b9c0c9;padding:9px 11px;border-radius:7px;margin-bottom:2px;font-weight:600;cursor:pointer}
+  /* body shell — sidebar + main fill the viewport */
+  .shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - var(--topbar-h))}
+  .side{background:#171C22;padding:18px 14px;border-right:1px solid var(--line)}
+  .side .grp{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#5c6672;font-weight:800;margin:16px 10px 6px}
+  .s-item{display:flex;align-items:center;gap:10px;font-size:13px;color:#b9c0c9;padding:10px 11px;border-radius:7px;margin-bottom:2px;font-weight:600;cursor:pointer}
   .s-item:hover{background:rgba(255,255,255,.05)}
   .s-item.on{background:rgba(242,88,34,.15);color:#fff}
-  .s-item .sq{width:15px;height:15px;border-radius:4px;background:#4a5563}
+  .s-item .sq{width:15px;height:15px;border-radius:4px;background:#4a5563;flex:none}
   .s-item.on .sq{background:var(--orange)}
+  .scrim{display:none;position:fixed;inset:var(--topbar-h) 0 0 0;background:rgba(0,0,0,.5);z-index:40}
+  .scrim.show{display:block}
 
-  .main{padding:22px 26px}
+  .main{padding:26px clamp(18px,3vw,34px) 44px}
   .wel{font-size:12.5px;color:var(--muted)}
-  .h1{font-size:25px;font-weight:800;color:#fff;margin:2px 0 18px}
+  .h1{font-size:clamp(21px,2.6vw,26px);font-weight:800;color:#fff;margin:2px 0 20px}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;transition:border-color .15s,transform .15s}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;transition:border-color .15s,transform .15s}
   .kpi:hover{border-color:#3c4654;transform:translateY(-1px)}
   .kpi .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
-  .kpi .v{font-size:27px;font-weight:800;color:#fff;margin-top:7px}
+  .kpi .v{font-size:clamp(23px,2.4vw,28px);font-weight:800;color:#fff;margin-top:7px}
   .kpi .d{font-size:11.5px;margin-top:5px;font-weight:700}
   .up{color:var(--green)}.dn{color:var(--amber)}
   .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;transition:border-color .15s}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;transition:border-color .15s}
   .panel:hover{border-color:#3c4654}
   .panel h4{margin:0 0 4px;font-size:13.5px;color:#fff;font-weight:800}
   .panel .hint{font-size:11.5px;color:var(--muted);margin:0 0 12px}
-  .row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#aab2bc;margin:10px 0;padding:2px 4px;border-radius:6px;transition:background .15s}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:#aab2bc;margin:10px 0;padding:2px 4px;border-radius:6px;transition:background .15s}
   .row:hover{background:rgba(255,255,255,.04)}
   .bar{height:7px;border-radius:5px;background:#39414b;margin:6px 0 2px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--amber)}
   .bar i.ok{background:var(--green)}
-  .btn{background:var(--orange);color:#fff;border:0;border-radius:7px;padding:10px 14px;font-weight:800;font-size:12.5px;width:100%;margin-top:12px;cursor:pointer}
+  .btn{background:var(--orange);color:#fff;border:0;border-radius:7px;padding:11px 14px;font-weight:800;font-size:12.5px;width:100%;margin-top:14px;cursor:pointer}
   .btn:hover{background:var(--orange-deep)}
-  .tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:20px}
+  .tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:20px;white-space:nowrap}
   .tag.low{color:var(--amber);background:rgba(246,160,74,.14)}
   .tag.ok{color:var(--green);background:rgba(63,191,106,.14)}
-  .cfg{grid-column:1 / -1;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#20262e,#171c22);border:1px solid var(--line);border-radius:10px;padding:18px}
-  .cfg .tr{width:96px;height:60px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--orange-deep));display:flex;align-items:center;justify-content:center;font-size:30px}
+  .cfg{grid-column:1 / -1;display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#20262e,#171c22);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .cfg .tr{width:96px;height:60px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--orange-deep));display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
   .cfg .ct{flex:1}
   .cfg .ct .t{font-weight:800;color:#fff;font-size:16px}
   .cfg .ct .s{font-size:12.5px;color:var(--muted);margin-top:4px;max-width:560px}
-  .cfg .cbtn{background:#fff;color:var(--ink);border:0;border-radius:7px;padding:11px 20px;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer}
+  .cfg .cbtn{background:#fff;color:var(--ink);border:0;border-radius:7px;padding:12px 20px;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer}
   .cfg .cbtn:hover{background:#e9eef3}
 
   /* toast */
-  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);padding:13px 20px;border-radius:8px;font-size:13.5px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .3s ease;z-index:60}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);padding:13px 20px;border-radius:8px;font-size:13.5px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .3s ease;z-index:80}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---- responsive ---- */
+  @media (max-width:1040px){
+    .menu-btn{display:block}
+    .shell{grid-template-columns:1fr}
+    .side{position:fixed;top:var(--topbar-h);left:0;bottom:0;width:260px;transform:translateX(-100%);transition:transform .25s ease;z-index:45;overflow-y:auto}
+    .side.open{transform:translateX(0)}
+    .grid{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .tlinks{display:none}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .tright .badge{display:none}
+    .kpis{grid-template-columns:1fr}
+    .cfg{flex-wrap:wrap}
+    .cfg .cbtn{width:100%}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="frame">
-    <div class="chrome"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="url">dealer.kubotausa.com</span></div>
-    <div class="shell">
-      <div class="top">
-        <img class="logo" src="./assets/kubota-logo.png" alt="Kubota">
-        <span class="portal">DEALER PORTAL</span>
-        <div class="tlinks">
-          <span class="on">Dashboard</span>
-          <span>Parts &amp; Stock</span>
-          <span>Build an Order</span>
-          <span>Whole Goods</span>
-          <span>Warranty</span>
-        </div>
-        <div class="tright"><span class="badge">Prairie Land Equipment · #4471</span><span class="bell">🔔</span><span class="av">JB</span></div>
-      </div>
-      <div class="body">
-        <aside class="side">
-          <div class="grp">Overview</div>
-          <div class="s-item on"><span class="sq"></span>Dashboard</div>
-          <div class="grp">Ordering</div>
-          <div class="s-item"><span class="sq"></span>Quick Reorder</div>
-          <div class="s-item"><span class="sq"></span>Stock Levels</div>
-          <div class="s-item"><span class="sq"></span>Whole Goods Config</div>
-          <div class="grp">Business</div>
-          <div class="s-item"><span class="sq"></span>Orders &amp; Shipments</div>
-          <div class="s-item"><span class="sq"></span>Co-op &amp; Rebates</div>
-          <div class="s-item"><span class="sq"></span>Statements</div>
-        </aside>
-        <main class="main">
-          <div class="wel">Welcome back, Prairie Land Equipment · Platinum Dealer</div>
-          <div class="h1">Your Kubota business at a glance</div>
-          <div class="kpis">
-            <div class="kpi"><div class="l">YTD Purchases</div><div class="v" data-to="2.41" data-prefix="$" data-suffix="M" data-decimals="2">$2.41M</div><div class="d up">▲ 8.2% vs LY</div></div>
-            <div class="kpi"><div class="l">Open Orders</div><div class="v" data-to="37" data-decimals="0">37</div><div class="d up">6 shipping today</div></div>
-            <div class="kpi"><div class="l">Backordered</div><div class="v" data-to="12" data-decimals="0">12</div><div class="d dn">▲ 3 this week</div></div>
-            <div class="kpi"><div class="l">Co-op Available</div><div class="v" data-to="18.7" data-prefix="$" data-suffix="K" data-decimals="1">$18.7K</div><div class="d dn">expires Q1</div></div>
-          </div>
-          <div class="grid">
-            <div class="panel">
-              <h4>Suggested stock reorder</h4>
-              <p class="hint">Based on your sell-through and current par levels</p>
-              <div class="row"><span>Oil filters — HH150-32094</span><span class="tag low">Below par · 4 left</span></div><div class="bar"><i style="width:20%"></i></div>
-              <div class="row"><span>Hydraulic fluid — Super UDT2</span><span class="tag low">Below par · 9 left</span></div><div class="bar"><i style="width:34%"></i></div>
-              <div class="row"><span>Mower blades — 60" deck</span><span class="tag ok">Healthy · 41</span></div><div class="bar"><i class="ok" style="width:82%"></i></div>
-              <button class="btn" id="reorder-btn">Add all suggested to cart →</button>
-            </div>
-            <div class="panel">
-              <h4>Account health</h4>
-              <p class="hint">Your relationship with Kubota</p>
-              <div class="row"><span>On-time delivery</span><span class="up" style="font-weight:800">96%</span></div>
-              <div class="row"><span>Warranty claims open</span><span>5</span></div>
-              <div class="row"><span>Sales tier</span><span style="color:var(--orange);font-weight:800">Platinum</span></div>
-              <div class="row"><span>Next rebate check</span><span>Jan 15 · $9,240</span></div>
-              <div class="row"><span>Territory rank</span><span style="font-weight:800">#2 of 14</span></div>
-            </div>
-            <div class="cfg">
-              <div class="tr">🚜</div>
-              <div class="ct"><div class="t">Configure a whole-goods order</div><div class="s">Spec, build &amp; price tractors, mowers and attachments — see dealer net, allocation and lead times, then submit to Kubota.</div></div>
-              <button class="cbtn" id="build-btn">Start a build →</button>
-            </div>
-          </div>
-        </main>
-      </div>
+  <div class="top">
+    <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <img class="logo" src="./assets/kubota-logo.png" alt="Kubota">
+    <span class="portal">DEALER PORTAL</span>
+    <div class="tlinks">
+      <span class="on">Dashboard</span>
+      <span>Parts &amp; Stock</span>
+      <span>Build an Order</span>
+      <span>Whole Goods</span>
+      <span>Warranty</span>
     </div>
+    <div class="tright"><span class="badge">Prairie Land Equipment · #4471</span><span class="bell">🔔</span><span class="av">JB</span></div>
   </div>
-</div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="grp">Overview</div>
+      <div class="s-item on"><span class="sq"></span>Dashboard</div>
+      <div class="grp">Ordering</div>
+      <div class="s-item"><span class="sq"></span>Quick Reorder</div>
+      <div class="s-item"><span class="sq"></span>Stock Levels</div>
+      <div class="s-item"><span class="sq"></span>Whole Goods Config</div>
+      <div class="grp">Business</div>
+      <div class="s-item"><span class="sq"></span>Orders &amp; Shipments</div>
+      <div class="s-item"><span class="sq"></span>Co-op &amp; Rebates</div>
+      <div class="s-item"><span class="sq"></span>Statements</div>
+    </aside>
+
+    <main class="main">
+      <div class="wel">Welcome back, Prairie Land Equipment · Platinum Dealer</div>
+      <div class="h1">Your Kubota business at a glance</div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">YTD Purchases</div><div class="v" data-to="2.41" data-prefix="$" data-suffix="M" data-decimals="2">$2.41M</div><div class="d up">▲ 8.2% vs LY</div></div>
+        <div class="kpi"><div class="l">Open Orders</div><div class="v" data-to="37" data-decimals="0">37</div><div class="d up">6 shipping today</div></div>
+        <div class="kpi"><div class="l">Backordered</div><div class="v" data-to="12" data-decimals="0">12</div><div class="d dn">▲ 3 this week</div></div>
+        <div class="kpi"><div class="l">Co-op Available</div><div class="v" data-to="18.7" data-prefix="$" data-suffix="K" data-decimals="1">$18.7K</div><div class="d dn">expires Q1</div></div>
+      </div>
+      <div class="grid">
+        <div class="panel">
+          <h4>Suggested stock reorder</h4>
+          <p class="hint">Based on your sell-through and current par levels</p>
+          <div class="row"><span>Oil filters — HH150-32094</span><span class="tag low">Below par · 4 left</span></div><div class="bar"><i style="width:20%"></i></div>
+          <div class="row"><span>Hydraulic fluid — Super UDT2</span><span class="tag low">Below par · 9 left</span></div><div class="bar"><i style="width:34%"></i></div>
+          <div class="row"><span>Mower blades — 60" deck</span><span class="tag ok">Healthy · 41</span></div><div class="bar"><i class="ok" style="width:82%"></i></div>
+          <button class="btn" id="reorder-btn">Add all suggested to cart →</button>
+        </div>
+        <div class="panel">
+          <h4>Account health</h4>
+          <p class="hint">Your relationship with Kubota</p>
+          <div class="row"><span>On-time delivery</span><span class="up" style="font-weight:800">96%</span></div>
+          <div class="row"><span>Warranty claims open</span><span>5</span></div>
+          <div class="row"><span>Sales tier</span><span style="color:var(--orange);font-weight:800">Platinum</span></div>
+          <div class="row"><span>Next rebate check</span><span>Jan 15 · $9,240</span></div>
+          <div class="row"><span>Territory rank</span><span style="font-weight:800">#2 of 14</span></div>
+        </div>
+        <div class="cfg">
+          <div class="tr">🚜</div>
+          <div class="ct"><div class="t">Configure a whole-goods order</div><div class="s">Spec, build &amp; price tractors, mowers and attachments — see dealer net, allocation and lead times, then submit to Kubota.</div></div>
+          <button class="cbtn" id="build-btn">Start a build →</button>
+        </div>
+      </div>
+    </main>
+  </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
+  // --- Mobile sidebar drawer ---
+  var side=document.getElementById('side'), scrim=document.getElementById('scrim'), mb=document.getElementById('menu-btn');
+  function closeSide(){side.classList.remove('open');scrim.classList.remove('show');}
+  mb.addEventListener('click',function(){side.classList.toggle('open');scrim.classList.toggle('show');});
+  scrim.addEventListener('click',closeSide);
+
   // --- Tab / left-nav switching (visual only; Dashboard is the default view) ---
-  function wireActive(sel){
+  function wireActive(sel,after){
     var items=document.querySelectorAll(sel);
     items.forEach(function(it){
       it.addEventListener('click',function(){
         items.forEach(function(x){x.classList.remove('on');});
         it.classList.add('on');
+        if(after)after();
       });
     });
   }
   wireActive('.tlinks span');
-  wireActive('.side .s-item');
+  wireActive('.side .s-item',closeSide);
 
   // --- KPI count-up on load (final values are already in the HTML as no-JS fallback) ---
   function format(v,dec,prefix,suffix){return (prefix||'')+v.toFixed(dec)+(suffix||'');}

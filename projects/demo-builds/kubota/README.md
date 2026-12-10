@@ -1,6 +1,6 @@
 # Kubota Prototypes
 
-Two self-contained, screenshot-ready HTML homepages for Kubota demos — one brand system expressed as two "temperatures."
+Two self-contained, **full-bleed responsive** HTML homepages for Kubota demos — one brand system expressed as two "temperatures." Open either one and it reads as a real, live website: full viewport width, sticky header, reflows cleanly down to mobile — no mock browser window.
 
 ## Files
 
@@ -21,7 +21,7 @@ open consumer.html
 open dealer.html
 ```
 
-Designed for a desktop ~1440×900 viewport; a full-page screenshot is the expected capture. Both pages render **complete and screenshot-perfect with JavaScript disabled** — the JS only enhances an already-valid default state (hero carousel, category tabs, My Garage dropdown and dealer picker on consumer; tab switching, KPI count-up, and toasts on dealer).
+Both are **full-bleed responsive sites** — they fill the browser at any width and reflow from desktop → tablet → mobile (consumer nav collapses to a hamburger; dealer sidebar becomes an off-canvas drawer). They also render **complete with JavaScript disabled** — the JS only enhances an already-valid default state (hero carousel, category tabs, My Garage dropdown, dealer picker and mobile menu on consumer; tab switching, KPI count-up, sidebar drawer, and toasts on dealer).
 
 ## Assets
 

@@ -98,7 +98,8 @@
   .dealer-opt button{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:800;font-size:12px;cursor:pointer}
 
   /* garage band */
-  .gband{display:flex;align-items:center;gap:18px;background:#fff;margin:22px 26px 0;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:16px 18px}
+  .gband{display:flex;align-items:center;gap:18px;background:#fff;margin:22px 26px 0;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:16px 18px;transition:box-shadow .3s}
+  .gband.flash{box-shadow:0 0 0 3px rgba(242,88,34,.45)}
   .gband .mc{width:84px;height:54px;border-radius:8px;background:linear-gradient(135deg,#eee,#f6f6f4);display:flex;align-items:center;justify-content:center;font-size:30px}
   .gband .txt .l{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--orange-deep);font-weight:800}
   .gband .txt .m{font-weight:800;font-size:17px;margin-top:2px}
@@ -245,7 +246,13 @@
   function togglePanel(){panel.classList.toggle('open');if(panel.classList.contains('open'))panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
   document.getElementById('util-dealer').addEventListener('click',togglePanel);
   document.getElementById('q-dealer').addEventListener('click',togglePanel);
-  document.getElementById('q-garage').addEventListener('click',function(){gmenu.classList.add('open');});
+  var gband=document.querySelector('.gband');
+  document.getElementById('q-garage').addEventListener('click',function(e){
+    e.stopPropagation();
+    gband.scrollIntoView({behavior:'smooth',block:'center'});
+    gband.classList.add('flash');
+    setTimeout(function(){gband.classList.remove('flash');},1200);
+  });
   panel.querySelectorAll('button[data-dealer]').forEach(function(b){
     b.addEventListener('click',function(){
       shipto.innerHTML='📍 Pickup at <b>'+b.dataset.dealer+'</b> — or ship to you.';

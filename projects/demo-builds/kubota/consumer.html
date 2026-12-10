@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubota Parts &amp; Accessories</title>
+<style>
+  :root{
+    --orange:#F25822;        /* Kubota Orange — sampled from the official logo */
+    --orange-deep:#D1430F;
+    --ink:#1A1A1A;
+    --muted:#6B7280;
+    --line:#E6E6E6;
+    --gray:#F2F2F2;
+    --green:#157347;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0d0f12;font-family:"Helvetica Neue",Arial,sans-serif;color:#1A1A1A;padding:26px}
+  .wrap{max-width:1180px;margin:0 auto}
+  .frame{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .chrome{display:flex;align-items:center;gap:8px;background:#e9eaec;padding:9px 14px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .url{flex:1;background:#fff;border-radius:6px;padding:5px 12px;font-size:12px;color:#6b7280;margin-left:10px}
+
+  /* logo — official raster, aspect ratio preserved */
+  .logo{height:36px;width:auto;display:block}
+
+  /* utility bar */
+  .util{display:flex;align-items:center;background:#fff;color:var(--ink);padding:7px 26px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .util .tag{font-weight:800;letter-spacing:.01em}
+  .util .tag small{display:block;font-weight:800;font-size:9px;color:var(--orange)}
+  .util .right{margin-left:auto;display:flex;align-items:center;gap:20px;font-weight:700;color:#333}
+  .util .right span{cursor:pointer}
+  .util .right .pin{color:var(--orange)}
+
+  /* main nav */
+  .nav{display:flex;align-items:center;gap:30px;background:#fff;padding:12px 26px;border-bottom:1px solid var(--line)}
+  .nav .links{display:flex;gap:26px;font-size:14px;font-weight:700;color:var(--ink)}
+  .nav .links span::after{content:" ▾";color:#9aa0a6;font-size:11px}
+  .nav .links span.plain::after{content:""}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .garage-wrap{position:relative}
+  .garage{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;font-size:13px;padding:9px 16px;border-radius:40px;cursor:pointer;border:0}
+  .garage-menu{position:absolute;right:0;top:46px;width:248px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.18);padding:8px;z-index:30;display:none}
+  .garage-menu.open{display:block}
+  .garage-menu .gm-item{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:7px;font-size:13px;font-weight:700;color:var(--ink)}
+  .garage-menu .gm-item:hover{background:var(--gray)}
+  .garage-menu .gm-add{color:var(--orange-deep);border-top:1px solid var(--line);margin-top:4px;cursor:pointer}
+  .icon-btn{font-size:17px;cursor:pointer;line-height:1;background:none;border:0}
+
+  /* hero */
+  .hero{position:relative;min-height:400px;display:flex;align-items:center;padding:0 48px;color:#fff;overflow:hidden}
+  .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+  .hero .slide.on{opacity:1}
+  .slide.s1{
+    background:
+      linear-gradient(90deg, rgba(10,12,16,.80) 0%, rgba(10,12,16,.35) 50%, rgba(10,12,16,0) 80%),
+      url('./assets/hero-tractor-field.png') center/cover no-repeat,
+      linear-gradient(180deg,#1f3a52,#9a8a4e);
+  }
+  .slide.s2{
+    background:
+      linear-gradient(90deg, rgba(10,12,16,.80) 0%, rgba(10,12,16,.35) 50%, rgba(10,12,16,0) 80%),
+      url('./assets/hero-tractor-lineup.png') center/cover no-repeat,
+      linear-gradient(180deg,#24402e,#6e7f54);
+  }
+  .hero-in{position:relative;z-index:2;max-width:620px}
+  .hero .ey{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;color:#ffd9c2;margin-bottom:12px}
+  .hero h1{font-size:46px;line-height:1.02;margin:0 0 14px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+  .hero p{font-size:15.5px;line-height:1.5;margin:0 0 22px;color:#eef0ec;max-width:460px}
+  .hero p b{color:#fff}
+  .search{display:flex;background:#fff;border-radius:10px;padding:6px;box-shadow:0 12px 34px rgba(0,0,0,.3);max-width:560px}
+  .search .model{display:flex;align-items:center;gap:7px;padding:0 14px;border-right:1px solid var(--line);color:var(--orange-deep);font-weight:800;font-size:13px;white-space:nowrap}
+  .search input{flex:1;border:0;outline:0;font-size:15px;padding:13px 14px;color:var(--ink);min-width:0}
+  .search button{background:var(--orange);color:#fff;border:0;border-radius:7px;padding:0 24px;font-weight:800;font-size:14px;cursor:pointer}
+  .carets{position:absolute;top:50%;left:14px;right:14px;transform:translateY(-50%);display:flex;justify-content:space-between;z-index:3}
+  .caret{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;border:0;font-size:18px}
+  .dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:3}
+  .dots i{display:inline-block;width:26px;height:4px;border-radius:3px;background:rgba(255,255,255,.5);margin:0 3px;cursor:pointer}
+  .dots i.on{background:#fff;width:42px}
+
+  /* ship-to line */
+  .shipto{background:#fff;color:var(--muted);font-size:12.5px;padding:9px 26px;border-bottom:1px solid var(--line)}
+  .shipto b{color:var(--ink)}
+
+  /* quick cards */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 26px;background:var(--gray)}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 14px;text-align:center;cursor:pointer}
+  .qcard .ic{font-size:22px}
+  .qcard .t{font-weight:800;font-size:14px;color:var(--ink);margin-top:8px}
+
+  /* dealer picker panel */
+  .dealer-panel{display:none;margin:0 26px 0;background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:16px 18px;margin-top:18px}
+  .dealer-panel.open{display:block}
+  .dealer-panel h4{margin:0 0 10px;font-size:14px;color:var(--ink)}
+  .dealer-opt{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
+  .dealer-opt:first-of-type{border-top:0}
+  .dealer-opt button{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:800;font-size:12px;cursor:pointer}
+
+  /* garage band */
+  .gband{display:flex;align-items:center;gap:18px;background:#fff;margin:22px 26px 0;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:10px;padding:16px 18px}
+  .gband .mc{width:84px;height:54px;border-radius:8px;background:linear-gradient(135deg,#eee,#f6f6f4);display:flex;align-items:center;justify-content:center;font-size:30px}
+  .gband .txt .l{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--orange-deep);font-weight:800}
+  .gband .txt .m{font-weight:800;font-size:17px;margin-top:2px}
+  .gband .txt .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .gband .go{margin-left:auto;background:var(--ink);color:#fff;border:0;border-radius:7px;padding:11px 18px;font-weight:800;font-size:13px;cursor:pointer}
+
+  /* category */
+  .cat{padding:26px 26px 30px;background:#fff;text-align:center}
+  .cat h2{color:var(--ink);font-size:26px;font-weight:800;margin:4px 0 16px}
+  .pills{display:inline-flex;gap:6px;background:var(--gray);border-radius:40px;padding:5px;margin-bottom:20px}
+  .pill{padding:8px 16px;border-radius:30px;font-size:13px;font-weight:700;color:#555;cursor:pointer;border:0;background:none}
+  .pill.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left}
+  .prod .img{height:120px;border-radius:9px;background:linear-gradient(135deg,#ececec,#f7f7f5);display:flex;align-items:center;justify-content:center;color:#9aa0a8;font-size:12px}
+  .prod .fit{display:inline-block;margin-top:9px;font-size:10.5px;font-weight:800;color:var(--green);background:#e7f5ec;padding:2px 8px;border-radius:20px}
+  .prod .t{font-weight:800;font-size:14px;color:var(--ink);margin-top:6px}
+  .prod .p{color:var(--orange-deep);font-weight:800;font-size:14px;margin-top:3px}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:8px;font-size:13.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .3s ease;z-index:60}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="frame">
+    <div class="chrome"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="url">parts.kubotausa.com</span></div>
+
+    <div class="util">
+      <span class="tag">For Earth, For Life.<small>KUBOTA</small></span>
+      <span class="right">
+        <span>Support</span>
+        <span>Order Status</span>
+        <span id="util-dealer"><span class="pin">📍</span> Find a Dealer</span>
+        <span>Sign In</span>
+      </span>
+    </div>
+
+    <nav class="nav">
+      <img class="logo" src="./assets/kubota-logo.png" alt="Kubota">
+      <div class="links"><span>Parts</span><span>Accessories</span><span>Attachments</span><span class="plain">Maintenance Kits</span><span class="plain">Find My Model</span></div>
+      <div class="right">
+        <span class="garage-wrap">
+          <button class="garage" id="garage-btn">🚜 My Garage <span style="opacity:.85;font-weight:700">(1)</span></button>
+          <div class="garage-menu" id="garage-menu">
+            <div class="gm-item">🚜 BX2380 Sub-Compact Tractor</div>
+            <div class="gm-item gm-add">＋ Add equipment</div>
+          </div>
+        </span>
+        <button class="icon-btn" aria-label="Cart">🛒</button>
+        <button class="icon-btn" aria-label="Search">🔎</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="slide s1 on"></div>
+      <div class="slide s2"></div>
+      <div class="carets"><button class="caret" id="prev">‹</button><button class="caret" id="next">›</button></div>
+      <div class="hero-in">
+        <div class="ey">Genuine Kubota Parts · Shipped Fast</div>
+        <h1>The right parts,<br>made to fit your Kubota.</h1>
+        <p>Add your equipment to <b>My Garage</b> once — we'll show you only the parts and filters that fit, every time.</p>
+        <div class="search">
+          <span class="model">🚜 BX2380 ▾</span>
+          <input placeholder="Search parts by number, name, or symptom">
+          <button>Search</button>
+        </div>
+      </div>
+      <div class="dots"><i class="on" data-slide="0"></i><i data-slide="1"></i></div>
+    </div>
+
+    <div class="shipto" id="shipto">📍 <b>Find a dealer</b> to set up pickup &amp; local pricing — or we'll ship to you.</div>
+
+    <div class="quick">
+      <div class="qcard" id="q-garage"><div class="ic">🚜</div><div class="t">My Garage</div></div>
+      <div class="qcard"><div class="ic">🔎</div><div class="t">Find My Model</div></div>
+      <div class="qcard" id="q-dealer"><div class="ic">📍</div><div class="t">Find a Dealer</div></div>
+      <div class="qcard"><div class="ic">🧰</div><div class="t">Maintenance Kits</div></div>
+    </div>
+
+    <div class="dealer-panel" id="dealer-panel">
+      <h4>📍 Find a Dealer</h4>
+      <div class="dealer-opt"><span><b>Prairie Land Equipment</b> — Grand Forks, ND · 6.2 mi</span><button data-dealer="Prairie Land Equipment, Grand Forks ND">Select</button></div>
+      <div class="dealer-opt"><span><b>Red River Kubota</b> — Fargo, ND · 71 mi</span><button data-dealer="Red River Kubota, Fargo ND">Select</button></div>
+      <div class="dealer-opt"><span><b>Northern Plains Power</b> — Bemidji, MN · 98 mi</span><button data-dealer="Northern Plains Power, Bemidji MN">Select</button></div>
+    </div>
+
+    <div class="gband">
+      <div class="mc">🚜</div>
+      <div class="txt">
+        <div class="l">In your garage</div>
+        <div class="m">BX2380 Sub-Compact Tractor</div>
+        <div class="s">Serial RBX2380 · 14 parts fit · last service kit ordered Aug 2026</div>
+      </div>
+      <button class="go">Shop parts that fit →</button>
+    </div>
+
+    <div class="cat">
+      <h2>Shop parts &amp; accessories</h2>
+      <div class="pills">
+        <button class="pill on" data-cat="filters">Filters &amp; Fluids</button>
+        <button class="pill" data-cat="blades">Blades</button>
+        <button class="pill" data-cat="belts">Belts</button>
+        <button class="pill" data-cat="batteries">Batteries</button>
+        <button class="pill" data-cat="attachments">Attachments</button>
+      </div>
+      <div class="prods" id="prods">
+        <div class="prod"><div class="img">Oil Filter</div><span class="fit">✓ Fits your BX2380</span><div class="t">HH150-32094 Oil Filter</div><div class="p">$12.49</div></div>
+        <div class="prod"><div class="img">Air Filter</div><span class="fit">✓ Fits your BX2380</span><div class="t">Air Filter Element</div><div class="p">$28.00</div></div>
+        <div class="prod"><div class="img">Hydraulic Fluid</div><div class="t">Super UDT2 (1 gal)</div><div class="p">$34.95</div></div>
+        <div class="prod"><div class="img">Maintenance Kit</div><span class="fit">✓ Fits your BX2380</span><div class="t">BX Series Service Kit</div><div class="p">$89.99</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // --- Hero carousel (progressive enhancement; slide 1 rendered by default) ---
+  var slides=document.querySelectorAll('.hero .slide');
+  var dots=document.querySelectorAll('.dots i');
+  var cur=0, timer;
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach(function(s,n){s.classList.toggle('on',n===cur);});
+    dots.forEach(function(d,n){d.classList.toggle('on',n===cur);});
+  }
+  function start(){timer=setInterval(function(){show(cur+1);},5000);}
+  function reset(){clearInterval(timer);start();}
+  document.getElementById('next').addEventListener('click',function(){show(cur+1);reset();});
+  document.getElementById('prev').addEventListener('click',function(){show(cur-1);reset();});
+  dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.slide);reset();});});
+  start();
+
+  // --- My Garage dropdown ---
+  var gbtn=document.getElementById('garage-btn'), gmenu=document.getElementById('garage-menu');
+  gbtn.addEventListener('click',function(e){e.stopPropagation();gmenu.classList.toggle('open');});
+  document.addEventListener('click',function(){gmenu.classList.remove('open');});
+
+  // --- Find a Dealer panel ---
+  var panel=document.getElementById('dealer-panel'), shipto=document.getElementById('shipto');
+  function togglePanel(){panel.classList.toggle('open');if(panel.classList.contains('open'))panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  document.getElementById('util-dealer').addEventListener('click',togglePanel);
+  document.getElementById('q-dealer').addEventListener('click',togglePanel);
+  document.getElementById('q-garage').addEventListener('click',function(){gmenu.classList.add('open');});
+  panel.querySelectorAll('button[data-dealer]').forEach(function(b){
+    b.addEventListener('click',function(){
+      shipto.innerHTML='📍 Pickup at <b>'+b.dataset.dealer+'</b> — or ship to you.';
+      panel.classList.remove('open');
+      toast('Dealer set — showing pickup &amp; local pricing');
+    });
+  });
+
+  // --- Category pill tabs (Filters & Fluids is the default-rendered state) ---
+  var cats={
+    blades:[
+      ['Mower Blade','60" Deck Blade (3-pk)','$42.00',true],
+      ['Mulching Kit','RCK60 Mulch Kit','$118.00',false],
+      ['Blade Bolt Set','Hardware Pack','$9.75',true],
+      ['Spindle Assembly','Deck Spindle','$96.50',false]
+    ],
+    belts:[
+      ['Deck Belt','Mower Deck Belt','$38.25',true],
+      ['Drive Belt','HST Drive Belt','$44.90',false],
+      ['Idler Pulley','Tensioner Pulley','$22.10',true],
+      ['Belt Guard','Deck Belt Cover','$17.40',false]
+    ],
+    batteries:[
+      ['Battery','U1R-12V 300CCA','$79.00',true],
+      ['Battery Tender','Smart Charger','$54.95',false],
+      ['Terminal Kit','Cable &amp; Terminals','$14.25',false],
+      ['Battery Tray','BX Battery Hold-Down','$11.80',true]
+    ],
+    attachments:[
+      ['Front Loader','LA344 Loader','$3,450',false],
+      ['Backhoe','BT602 Backhoe','$4,120',false],
+      ['Box Blade','48" Box Scraper','$620',false],
+      ['Rotary Cutter','60" Rotary Cutter','$1,180',false]
+    ]
+  };
+  var prods=document.getElementById('prods');
+  var defaultGrid=prods.innerHTML;
+  document.querySelectorAll('.pill').forEach(function(p){
+    p.addEventListener('click',function(){
+      document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on');});
+      p.classList.add('on');
+      var key=p.dataset.cat;
+      if(key==='filters'){prods.innerHTML=defaultGrid;return;}
+      prods.innerHTML=cats[key].map(function(r){
+        return '<div class="prod"><div class="img">'+r[0]+'</div>'+
+          (r[3]?'<span class="fit">✓ Fits your '+'BX2380</span>':'')+
+          '<div class="t">'+r[1]+'</div><div class="p">'+r[2]+'</div></div>';
+      }).join('');
+    });
+  });
+
+  // --- Toast ---
+  var t=document.getElementById('toast'), tt;
+  function toast(msg){t.innerHTML=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},2600);}
+})();
+</script>
+</body>
+</html>
